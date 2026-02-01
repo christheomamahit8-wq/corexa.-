@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COREXA | RTX Technology</title>
+
+<style>
+:root{
+--green:#76b900;
+--dark:#000;
+--gray:#adadad;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+background-image: radial-gradient(rgba(118,185,0,0.05) 1px, transparent 1px);
+background-size:50px 50px;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 6%;
+background:rgba(0,0,0,.95);
+border-bottom:1px solid #222;
+z-index:1000;
+transition:.3s;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:900;
+letter-spacing:1px;
+}
+
+.dragon-logo{
+width:40px;
+height:40px;
+fill:var(--green);
+stroke:#000;
+stroke-width:2;
+stroke-linejoin:round;
+stroke-linecap:round;
+filter:drop-shadow(0 0 8px rgba(118,185,0,.9));
+transition:.3s;
+}
+
+.logo:hover .dragon-logo{
+transform:scale(1.15);
+}
+
+.logo span{
+color:var(--green);
+border-left:3px solid var(--green);
+padding-left:8px;
+font-size:13px;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+}
+
+.nav-links li{margin:0 15px;}
+
+.nav-links a{
+color:#fff;
+text-decoration:none;
+font-size:13px;
+font-weight:700;
+letter-spacing:1px;
+position:relative;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+width:0;
+height:2px;
+background:var(--green);
+transition:.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{width:100%;}
+
+/* HERO */
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.9)),
+url("https://images.nvidia.com/aem-dam/Solutions/geforce/ada/rtx-4090/geforce-rtx-4090-product-photo-002-cp.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+padding:0 8%;
+}
+
+.hero-content{max-width:650px;}
+
+.tagline{
+color:var(--green);
+letter-spacing:3px;
+font-weight:bold;
+font-size:14px;
+}
+
+.hero-content h1{
+font-size:clamp(40px,6vw,72px);
+font-weight:900;
+margin:15px 0;
+}
+
+.hero-content p{
+color:#ddd;
+font-size:15px;
+max-width:520px;
+}
+
+.hero-btns{
+margin-top:30px;
+display:flex;
+gap:15px;
+}
+
+.btn{
+padding:12px 32px;
+font-size:14px;
+font-weight:bold;
+text-decoration:none;
+transition:.3s;
+display:inline-block;
+cursor:pointer;
+}
+
+.btn-green{
+background:var(--green);
+color:#000;
+}
+
+.btn-green:hover{
+background:#5ea400;
+transform:translateY(-2px);
+}
+
+.btn-outline{
+border:1px solid #fff;
+color:#fff;
+}
+
+.btn-outline:hover{
+background:#fff;
+color:#000;
+}
+
+/* SECTION */
+.section-title{
+text-align:center;
+font-size:32px;
+padding:80px 0 30px;
+}
+
+/* NEWS SLIDER */
+.news{
+padding:0 8% 80px;
+position:relative;
+}
+
+.slider{
+position:relative;
+overflow:hidden;
+border:1px solid #222;
+border-radius:8px;
+}
+
+.slides{
+display:flex;
+transition:0.5s ease-in-out;
+}
+
+.slide{
+min-width:100%;
+position:relative;
+}
+
+.slide img{
+width:100%;
+height:360px;
+object-fit:cover;
+filter:brightness(.7);
+border-radius:8px;
+}
+
+.slide-text{
+position:absolute;
+bottom:30px;
+left:30px;
+max-width:500px;
+}
+
+.slide-text h3{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.slide-text p{
+color:#ddd;
+font-size:14px;
+}
+
+/* tombol manual */
+.prev, .next{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(0,0,0,.6);
+color:#fff;
+padding:10px 15px;
+cursor:pointer;
+font-weight:bold;
+border-radius:5px;
+user-select:none;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+/* FOOTER */
+footer{
+border-top:1px solid #222;
+padding:40px 8%;
+font-size:12px;
+color:#666;
+text-align:center;
+}
+
+.ceo{
+margin-top:10px;
+font-size:14px;
+color:var(--green);
+font-weight:bold;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.nav-links{display:none;}
+.slide img{height:260px;}
+.prev,.next{padding:8px 12px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav id="mainNav">
+<div class="logo">
+  <svg class="dragon-logo" viewBox="0 0 200 200" aria-label="Corexa Dragon Logo">
+    <path d="M65 30 L30 10 L45 65 Z"/>
+    <path d="M105 28 L85 5 L90 65 Z"/>
+    <path d="M60 65 C30 90,30 130,70 160 C110 190,165 175,195 140 L170 125 C145 120,120 105,110 85 C100 55,80 50,60 65 Z"/>
+    <path d="M105 120 L155 120 L190 115 L155 135 L105 135 Z"/>
+    <path d="M85 95 L125 80 L115 105 Z"/>
+    <circle cx="112" cy="92" r="5" fill="#000"/>
+  </svg>
+  <span>COREXA TECHNOLOGY</span>
+</div>
+
+<ul class="nav-links">
+<li><a class="active" href="#">Produk</a></li>
+<li><a href="#">Robotik</a></li>
+<li><a href="#">AI</a></li>
+<li><a href="#">Riset</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<p class="tagline">COREXA ADVANCED TECHNOLOGY</p>
+<h1>COREXA</h1>
+<p>Inovasi kecerdasan buatan dan robotik untuk masa depan teknologi.</p>
+
+<div class="hero-btns">
+<a class="btn btn-green"
+href="https://christheomamahit8-wq.github.io/Corexa_/ai.html"
+target="_blank">Beli Produk</a>
+
+<a class="btn btn-outline"
+href="https://christheomamahit8-wq.github.io/pelajari/uji.html"
+target="_blank" rel="noopener">
+PELAJARI
+</a>
+</div>
+</div>
+</section>
+
+<h2 class="section-title">Berita Corexa • Robotik & Teknologi</h2>
+
+<section class="news">
+<div class="slider">
+<div class="slides">
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=800&q=80" alt="Robot Corexa">
+<div class="slide-text">
+<h3>Corexa Robot AI Generasi Baru</h3>
+<p>Sistem robotik cerdas dengan pembelajaran mandiri dan sensor adaptif.</p>
+</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1581092160613-b0bcee4f5d9b?auto=format&fit=crop&w=800&q=80" alt="Integrasi AI">
+<div class="slide-text">
+<h3>Integrasi AI & Machine Vision</h3>
+<p>Corexa mengembangkan visi mesin untuk navigasi dan analisis real-time.</p>
+</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1581092015450-5c7e2f2f7e92?auto=format&fit=crop&w=800&q=80" alt="Masa Depan Robotik">
+<div class="slide-text">
+<h3>Masa Depan Teknologi Otonom</h3>
+<p>Robot Corexa siap digunakan untuk industri, edukasi, dan riset.</p>
+</div>
+</div>
+
+</div>
+
+<!-- Tombol manual -->
+<div class="prev">&#10094;</div>
+<div class="next">&#10095;</div>
+</div>
+</section>
+
+<footer>
+© 2024 COREXA TECHNOLOGY — Future AI & Robotics
+<div class="ceo">CEO: Christheo Mamahit</div>
+</footer>
+
+<script>
+window.addEventListener("scroll",()=>{
+const nav=document.getElementById("mainNav");
+nav.style.padding=window.scrollY>100?"10px 6%":"15px 6%";
+});
+
+// Slider otomatis + manual
+const slides = document.querySelectorAll('.slide');
+const slidesContainer = document.querySelector('.slides');
+const prev = document.querySelector('.prev');
+const next = document.querySelector('.next');
+let current = 0;
+
+function showSlide(index){
+    if(index<0) current = slides.length-1;
+    else if(index>=slides.length) current = 0;
+    else current = index;
+    slidesContainer.style.transform = `translateX(-${current*100}%)`;
+}
+
+next.addEventListener('click',()=> showSlide(current+1));
+prev.addEventListener('click',()=> showSlide(current-1));
+
+// otomatis geser tiap 5 detik
+setInterval(()=> showSlide(current+1),5000);
+</script>
+
+</body>
+</html>
